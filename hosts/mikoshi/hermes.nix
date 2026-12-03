@@ -61,7 +61,11 @@ let
     # Microsoft.
     stt.enabled = false;
     voice.auto_tts = false;
-    agent.disabled_toolsets = [ "tts" ];
+    agent = {
+      disabled_toolsets = [ "tts" ];
+      # defaults to "max" which makes it take forever to do anything, thinking in circles
+      reasoning_effort = "low";
+    };
     # Web tools stay on the default keyless backends: search queries and
     # fetched URLs go to third-party search vendors.
 
