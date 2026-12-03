@@ -66,6 +66,18 @@ let
         # nginx reaches the published port through the bridge gateway.
         trusted_proxies = [ gateway ];
       };
+      mcp_servers.lunchmoney = {
+        command = "npx";
+        args = [
+          "-y"
+          "@akutishevsky/lunchmoney-mcp@4.0.1"
+        ];
+        env.LUNCHMONEY_API_TOKEN = "\${LUNCHMONEY_API_TOKEN}";
+        # Ask before every call; answer "Always" once per tool.
+        trust = "untrusted";
+        # remove this if I decide I want it to have write tools
+        tools.include = [ "get_*" ];
+      };
     }
   );
 
@@ -112,6 +124,7 @@ in
   #   HERMES_DASHBOARD_BASIC_AUTH_USERNAME=<dashboard / Bot Mode login>
   #   HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=<...>
   #   HERMES_DASHBOARD_BASIC_AUTH_SECRET=<long random key; keeps sessions across restarts>
+  #   LUNCHMONEY_API_TOKEN=<Lunch Money access token, for the lunchmoney MCP server>
   age.secrets.hermes-env.rekeyFile = ../../secrets/hermes-env.age;
 
   dotfiles.nginx.subdomains = {
