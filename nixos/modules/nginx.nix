@@ -33,6 +33,11 @@ let
         default = "127.0.0.1";
         description = "Address to proxy to (default: 127.0.0.1)";
       };
+      healthPath = lib.mkOption {
+        type = lib.types.str;
+        default = "/";
+        description = "Path that answers 200 without authentication, for uptime checks.";
+      };
     };
   };
 

@@ -29,7 +29,7 @@
             masterIdentities = [
               {
                 identity = ../secrets/master.age;
-                pubkey = ../secrets/master.pub;
+                pubkey = nixpkgs.lib.removeSuffix "\n" (builtins.readFile ../secrets/master.pub);
               }
             ];
           };

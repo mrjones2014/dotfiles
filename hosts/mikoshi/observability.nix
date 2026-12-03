@@ -23,17 +23,18 @@ let
     qbittorrent = "qBitTorrent";
     home = "Home Assistant";
     zwave = "Z-Wave Network";
+    hermes-api = "Hermes API";
   };
 
   # Generate the Gatus endpoints configuration
   gatusEndpoints = lib.attrsets.mapAttrsToList (
-    name: _:
+    name: subdomain:
     let
       title = applyOverrides subdomainOverrides name;
     in
     {
       name = title;
-      url = "https://${name}.mjones.network";
+      url = "https://${name}.mjones.network${subdomain.healthPath}";
       interval = "2m";
       conditions = [
         "[STATUS] == 200"
