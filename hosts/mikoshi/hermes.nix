@@ -40,46 +40,67 @@ let
   podman = lib.getExe config.virtualisation.podman.package;
   podmanDnsPort = config.virtualisation.containers.containersConf.settings.network.dns_bind_port;
 
-  # Keys owned by Nix. They are merged over the mutable config.yaml on every
-  # start and win over whatever Hermes or the app wrote; all other keys are
-  # left alone. Lists are replaced, not appended.
-  nixOwnedConfig = pkgs.writeText "hermes-config.json" (
-    builtins.toJSON {
-      model = {
-        provider = "custom";
-        base_url = "http://privatemode-proxy:8080/v1";
-        default = "glm-5.3";
-      };
-      # glm-5.3 has a 1M context; without a cap compression starts at ~500k.
-      compression.threshold_tokens = 120000;
-      # Summaries must not leave Privatemode.
-      auxiliary.compression.provider = "main";
-      # No speech: the default TTS provider ("edge") sends reply text to
-      # Microsoft.
-      stt.enabled = false;
-      voice.auto_tts = false;
-      agent.disabled_toolsets = [ "tts" ];
-      # Web tools stay on the default keyless backends: search queries and
-      # fetched URLs go to third-party search vendors.
-      dashboard = {
-        public_url = "https://hermes.mjones.network";
-        # nginx reaches the published port through the bridge gateway.
-        trusted_proxies = [ gateway ];
-      };
-      mcp_servers.lunchmoney = {
-        command = "npx";
-        args = [
-          "-y"
-          "@akutishevsky/lunchmoney-mcp@4.0.1"
-        ];
-        env.LUNCHMONEY_API_TOKEN = "\${LUNCHMONEY_API_TOKEN}";
-        # Ask before every call; answer "Always" once per tool.
-        trust = "untrusted";
-        # remove this if I decide I want it to have write tools
-        tools.include = [ "get_*" ];
-      };
-    }
+  # The image's `hermes` user (UID 10000 in the container) as seen on the host.
+  hermesHostUid = idBase + 10000;
+
+  # Keys owned by Nix. They are merged over the mutable config.yaml files on
+  # every start and win over whatever Hermes or the app wrote; all other keys
+  # are left alone. Lists are replaced, not appended.
+  #
+  # Every bot is a Hermes profile with its own config.yaml, copied from the
+  # root one when the bot is created and independent afterwards. These keys
+  # are forced on the root config and on every profile:
+  allProfilesConfig = {
+    model = {
+      provider = "custom";
+      base_url = "http://privatemode-proxy:8080/v1";
+    };
+    # Summaries must not leave Privatemode.
+    auxiliary.compression.provider = "main";
+    # No speech: the default TTS provider ("edge") sends reply text to
+    # Microsoft.
+    stt.enabled = false;
+    voice.auto_tts = false;
+    agent.disabled_toolsets = [ "tts" ];
+    # Web tools stay on the default keyless backends: search queries and
+    # fetched URLs go to third-party search vendors.
+
+    # Lunch Money through the community MCP server, run as a stdio child of
+    # Hermes. The token is readable inside this container and the agent has a
+    # shell, so the tool filter guards against accidental writes only.
+    mcp_servers.lunchmoney = {
+      # The token comes from a mounted file, not from `env`: Hermes resolves
+      # variables in a profile's config against that profile's own .env, so a
+      # variable from the container environment reaches the root profile but
+      # not the bots.
+      command = "sh";
+      args = [
+        "-c"
+        "LUNCHMONEY_API_TOKEN=$(cat ${config.age.secrets.lunchmoney-token.path}) exec npx -y @akutishevsky/lunchmoney-mcp@4.0.1"
+      ];
+      # Ask before every call; answer "Always" once per tool.
+      trust = "untrusted";
+      # remove this if I decide I want it to have write tools
+      tools.include = [ "get_*" ];
+    };
+  };
+
+  # Only on the root config, so bots can differ.
+  rootOnlyConfig = {
+    model.default = "glm-5.3";
+    # glm-5.3 has a 1M context; without a cap compression starts at ~500k.
+    compression.threshold_tokens = 120000;
+    dashboard = {
+      public_url = "https://hermes.mjones.network";
+      # nginx reaches the published port through the bridge gateway.
+      trusted_proxies = [ gateway ];
+    };
+  };
+
+  rootConfigFile = pkgs.writeText "hermes-root-config.json" (
+    builtins.toJSON (lib.recursiveUpdate allProfilesConfig rootOnlyConfig)
   );
+  profileConfigFile = pkgs.writeText "hermes-profile-config.json" (builtins.toJSON allProfilesConfig);
 
   firewallStop = ''
     iptables -D INPUT -i ${bridge} -j hermes-input 2>/dev/null || true
@@ -116,16 +137,25 @@ let
   '';
 in
 {
-  # Raw Privatemode API key on a single line. Only the proxy reads it.
-  age.secrets.privatemode-ai-token.rekeyFile = ../../secrets/privatemode-ai-token.age;
-  #
-  # Env file for the Hermes container:
-  #   API_SERVER_KEY=<long random key; the app pairs with it>
-  #   HERMES_DASHBOARD_BASIC_AUTH_USERNAME=<dashboard / Bot Mode login>
-  #   HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=<...>
-  #   HERMES_DASHBOARD_BASIC_AUTH_SECRET=<long random key; keeps sessions across restarts>
-  #   LUNCHMONEY_API_TOKEN=<Lunch Money access token, for the lunchmoney MCP server>
-  age.secrets.hermes-env.rekeyFile = ../../secrets/hermes-env.age;
+  age.secrets = {
+    # Raw Privatemode API key on a single line. Only the proxy reads it.
+    privatemode-ai-token.rekeyFile = ../../secrets/privatemode-ai-token.age;
+
+    # Env file for the Hermes container:
+    #   API_SERVER_KEY=<long random key; the app pairs with it>
+    #   HERMES_DASHBOARD_BASIC_AUTH_USERNAME=<dashboard / Bot Mode login>
+    #   HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=<...>
+    #   HERMES_DASHBOARD_BASIC_AUTH_SECRET=<long random key; keeps sessions across restarts>
+    hermes-env.rekeyFile = ../../secrets/hermes-env.age;
+
+    # Raw Lunch Money access token on a single line, mounted into the Hermes
+    # container for the lunchmoney MCP server. Owned by the container's
+    # `hermes` user so the server can read it.
+    lunchmoney-token = {
+      rekeyFile = ../../secrets/lunchmoney-token.age;
+      owner = toString hermesHostUid;
+    };
+  };
 
   dotfiles.nginx.subdomains = {
     # Web dashboard, and the backend the app links for Bot Mode.
@@ -184,21 +214,48 @@ in
           chown ${toString idBase}:${toString idBase} ${stateDir}
         fi
 
+        # merge_config FILE NIX_JSON: deep-merge the Nix-owned keys over FILE.
+        # MCP servers named by Nix are replaced whole, so keys dropped from
+        # the Nix side do not linger.
+        merge_config() {
+          cfg=$1
+          tmp=$(mktemp "$(dirname "$cfg")/config.yaml.XXXXXX")
+          if [ -s "$cfg" ]; then
+            if ! ${pkgs.jaq}/bin/jaq --from yaml --to yaml --slurpfile nix "$2" \
+              '. * $nix[0] | .mcp_servers = ((.mcp_servers // {}) + ($nix[0].mcp_servers // {}))' \
+              "$cfg" > "$tmp"; then
+              rm -f "$tmp"
+              return 1
+            fi
+            chown --reference="$cfg" "$tmp"
+          else
+            ${pkgs.jaq}/bin/jaq -n --to yaml --slurpfile nix "$2" '$nix[0]' > "$tmp"
+            chown ${toString idBase}:${toString idBase} "$tmp"
+          fi
+          chmod 640 "$tmp"
+          mv -f "$tmp" "$cfg"
+        }
+
+        # The agent owns this tree; never follow a link it left behind.
         cfg=${stateDir}/config.yaml
-        # The agent owns this directory; never follow a link it left behind.
         if [ -L "$cfg" ] || { [ -e "$cfg" ] && [ ! -f "$cfg" ]; }; then
           rm -rf "$cfg"
         fi
-        tmp=$(mktemp ${stateDir}/config.yaml.XXXXXX)
-        if [ -s "$cfg" ]; then
-          ${pkgs.jaq}/bin/jaq --from yaml --to yaml --slurpfile nix ${nixOwnedConfig} '. * $nix[0]' "$cfg" > "$tmp"
-          chown --reference="$cfg" "$tmp"
-        else
-          ${pkgs.jaq}/bin/jaq -n --to yaml --slurpfile nix ${nixOwnedConfig} '$nix[0]' > "$tmp"
-          chown ${toString idBase}:${toString idBase} "$tmp"
+        merge_config "$cfg" ${rootConfigFile}
+
+        # Bots: only profiles that already have a config of their own. A
+        # profile whose config cannot be parsed is skipped, not fatal.
+        if [ -d ${stateDir}/profiles ] && [ ! -L ${stateDir}/profiles ]; then
+          for dir in ${stateDir}/profiles/*/; do
+            dir=''${dir%/}
+            cfg=$dir/config.yaml
+            if [ -L "$dir" ] || [ -L "$cfg" ] || [ ! -f "$cfg" ]; then
+              continue
+            fi
+            merge_config "$cfg" ${profileConfigFile} \
+              || echo "hermes: could not merge Nix-owned config into $cfg" >&2
+          done
         fi
-        chmod 640 "$tmp"
-        mv -f "$tmp" "$cfg"
       '';
     };
   };
@@ -239,7 +296,10 @@ in
         "127.0.0.1:${toString dashboardPort}:9119"
         "127.0.0.1:${toString apiPort}:8642"
       ];
-      volumes = [ "${stateDir}:/opt/data" ];
+      volumes = [
+        "${stateDir}:/opt/data"
+        "${config.age.secrets.lunchmoney-token.path}:${config.age.secrets.lunchmoney-token.path}:ro"
+      ];
       environment = {
         HERMES_DASHBOARD = "1";
         API_SERVER_ENABLED = "true";
