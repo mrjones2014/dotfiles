@@ -128,7 +128,7 @@ in
                   proxyWebsockets = true;
                   extraConfig =
                     (lib.optionalString s.useLongerTimeout ''
-                      proxy_read_timeout 120s;
+                      proxy_read_timeout 180s;
                       proxy_connect_timeout 60s;
                       proxy_send_timeout 60s;
                     '')
