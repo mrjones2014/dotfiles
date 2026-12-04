@@ -326,6 +326,10 @@ in
         API_SERVER_ENABLED = "true";
         # Inside the container; the host only publishes it on loopback.
         API_SERVER_HOST = "0.0.0.0";
+        # Cron schedules and displayed times are Eastern. TZ also gives the
+        # agent's shell tools (and container logs) the same local time.
+        HERMES_TIMEZONE = "America/New_York";
+        TZ = "America/New_York";
       };
       environmentFiles = [ config.age.secrets.hermes-env.path ];
       extraOptions = [
