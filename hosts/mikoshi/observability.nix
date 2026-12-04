@@ -24,6 +24,7 @@ let
     home = "Home Assistant";
     zwave = "Z-Wave Network";
     hermes-api = "Hermes API";
+    hermes = "Hermes Webapp";
   };
 
   # Generate the Gatus endpoints configuration

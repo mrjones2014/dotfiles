@@ -2,6 +2,7 @@
 # the only model provider. Two podman containers on a dedicated network:
 #
 #   hermes             the agent: gateway + API server (8642) + dashboard (9119)
+#                      + webapp (9120), the Desktop workspace in a browser
 #   privatemode-proxy  Privatemode's local encryption proxy; holds the API key,
 #                      publishes no ports, reachable only from the hermes network
 {
@@ -23,6 +24,7 @@ let
   # Loopback-only host ports, proxied by nginx.
   dashboardPort = 29119;
   apiPort = 28642;
+  webappPort = 29120;
 
   stateDir = "/var/lib/hermes";
   proxyStateDir = "/var/lib/privatemode-proxy";
@@ -95,9 +97,16 @@ let
     # glm-5.3 has a 1M context; without a cap compression starts at ~500k.
     compression.threshold_tokens = 120000;
     dashboard = {
-      public_url = "https://hermes.mjones.network";
-      # nginx reaches the published port through the bridge gateway.
+      public_url = "https://hermes-dashboard.mjones.network";
+      # nginx reaches the published port through the bridge gateway; the
+      # Webapp listener reads this list too.
       trusted_proxies = [ gateway ];
+    };
+    webapp = {
+      enabled = true;
+      host = "0.0.0.0";
+      port = 9120;
+      public_url = "https://hermes.mjones.network";
     };
   };
 
@@ -163,7 +172,7 @@ in
 
   dotfiles.nginx.subdomains = {
     # Web dashboard, and the backend the app links for Bot Mode.
-    hermes = {
+    hermes-dashboard = {
       port = dashboardPort;
       allowLargeUploads = true;
       healthPath = "/api/status";
@@ -173,6 +182,13 @@ in
       port = apiPort;
       allowLargeUploads = true;
       healthPath = "/health";
+    };
+    # Browser-hosted Desktop ("Webapp"), not the dashboard.
+    hermes = {
+      port = webappPort;
+      allowLargeUploads = true;
+      # Public allowlisted liveness probe; answers 200 without sign-in.
+      healthPath = "/api/health";
     };
   };
 
@@ -299,6 +315,7 @@ in
       ports = [
         "127.0.0.1:${toString dashboardPort}:9119"
         "127.0.0.1:${toString apiPort}:8642"
+        "127.0.0.1:${toString webappPort}:9120"
       ];
       volumes = [
         "${stateDir}:/opt/data"
