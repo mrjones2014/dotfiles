@@ -11,6 +11,10 @@ return {
           g = {
             rustaceanvim = {
               dap = {
+                -- don't build all debuggables in the background on LSP attach;
+                -- it runs `cargo test --no-run` and holds the target dir lock
+                -- just from saving a file
+                autoload_configurations = false,
                 adapter = {
                   type = 'executable',
                   command = vim.fn.exepath('lldb-dap'),
