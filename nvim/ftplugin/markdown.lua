@@ -6,3 +6,8 @@ if vim.env.JJ_GH == '1' then
   -- 72 is the default max commit message length
   vim.wo.colorcolumn = '72'
 end
+
+local ok, otter = pcall(require, 'otter')
+if ok then
+  otter.activate()
+end

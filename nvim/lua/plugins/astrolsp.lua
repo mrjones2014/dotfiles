@@ -11,6 +11,7 @@ return {
         cmd = 'Codesettings',
         ft = { 'json', 'jsonc', 'lua' },
       },
+      'jmbuhr/otter.nvim',
     },
     ---@type AstroLSPOpts
     opts = {
