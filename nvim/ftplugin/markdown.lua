@@ -9,5 +9,5 @@ end
 
 local ok, otter = pcall(require, 'otter')
 if ok then
-  otter.activate()
+  otter.activate({ 'yaml' })
 end
