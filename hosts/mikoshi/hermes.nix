@@ -114,40 +114,6 @@ let
     builtins.toJSON (lib.recursiveUpdate allProfilesConfig rootOnlyConfig)
   );
   profileConfigFile = pkgs.writeText "hermes-profile-config.json" (builtins.toJSON allProfilesConfig);
-
-  firewallStop = ''
-    iptables -D INPUT -i ${bridge} -j hermes-input 2>/dev/null || true
-    iptables -F hermes-input 2>/dev/null || true
-    iptables -X hermes-input 2>/dev/null || true
-    iptables -D FORWARD -s ${subnet} -j hermes-forward 2>/dev/null || true
-    iptables -F hermes-forward 2>/dev/null || true
-    iptables -X hermes-forward 2>/dev/null || true
-  '';
-
-  firewallStart = ''
-    # Containers -> this host: replies, podman DNS and the allowlist only.
-    iptables -N hermes-input
-    iptables -A hermes-input -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-    iptables -A hermes-input -p udp --dport ${toString podmanDnsPort} -j ACCEPT
-    iptables -A hermes-input -p tcp --dport ${toString podmanDnsPort} -j ACCEPT
-    ${lib.concatMapStrings (port: ''
-      iptables -A hermes-input -p tcp --dport ${toString port} -j ACCEPT
-    '') hermesAllowedHostPorts}
-    iptables -A hermes-input -j DROP
-    iptables -I INPUT 1 -i ${bridge} -j hermes-input
-
-    # Containers -> elsewhere: internet yes, private ranges (LAN, other
-    # podman networks, VPN namespaces) no.
-    iptables -N hermes-forward
-    iptables -A hermes-forward -d ${subnet} -j RETURN
-    iptables -A hermes-forward -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
-    iptables -A hermes-forward -d 10.0.0.0/8 -j DROP
-    iptables -A hermes-forward -d 172.16.0.0/12 -j DROP
-    iptables -A hermes-forward -d 192.168.0.0/16 -j DROP
-    iptables -A hermes-forward -d 169.254.0.0/16 -j DROP
-    iptables -A hermes-forward -d 100.64.0.0/10 -j DROP
-    iptables -I FORWARD 1 -s ${subnet} -j hermes-forward
-  '';
 in
 {
   age.secrets = {
@@ -192,9 +158,40 @@ in
     };
   };
 
-  networking.firewall = {
-    extraCommands = firewallStop + firewallStart;
-    extraStopCommands = firewallStop;
+  networking = {
+    # Accepting in the early Hermes chain does not bypass the NixOS firewall.
+    firewall.interfaces.${bridge} = {
+      allowedUDPPorts = [ podmanDnsPort ];
+      allowedTCPPorts = [ podmanDnsPort ] ++ hermesAllowedHostPorts;
+    };
+
+    nftables.tables.hermes = {
+      family = "inet";
+      content = ''
+        # Run before the NixOS and Podman filter chains. Only replies, Podman
+        # DNS and the explicit TCP allowlist may reach the host from Hermes.
+        chain input {
+          type filter hook input priority filter - 10; policy accept;
+          iifname "${bridge}" ct state established,related accept
+          iifname "${bridge}" udp dport ${toString podmanDnsPort} accept
+          iifname "${bridge}" tcp dport ${toString podmanDnsPort} accept
+          ${lib.concatMapStrings (port: ''
+            iifname "${bridge}" tcp dport ${toString port} accept
+          '') hermesAllowedHostPorts}
+          iifname "${bridge}" drop
+        }
+
+        # IPv4 containers may reach the internet, but not private networks.
+        # No IPv6 subnet is configured for Hermes; fail closed if that changes.
+        chain forward {
+          type filter hook forward priority filter - 10; policy accept;
+          iifname "${bridge}" meta nfproto ipv6 drop
+          ip saddr ${subnet} ip daddr ${subnet} accept
+          ip saddr ${subnet} ct state established,related accept
+          ip saddr ${subnet} ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10 } drop
+        }
+      '';
+    };
   };
 
   systemd.tmpfiles.rules = [

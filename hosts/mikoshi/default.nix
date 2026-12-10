@@ -42,6 +42,7 @@
 
   # ipv6 stuff for Matter over Thread
   networking.enableIPv6 = true;
+  networking.nftables.enable = true;
   boot = {
     kernel.sysctl = {
       # ipv6 stuff for Matter over Thread
