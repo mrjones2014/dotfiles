@@ -10,12 +10,11 @@ These Nix configs currently manage:
 **NixOS + `home-manager`:**
 
 - My homelab server (`.#mikoshi`)
-- My desktop PC (`.#edgerunner`)
 
 **`nix-darwin` + `home-manager`:**
 
 - My work MacBook Pro (`.#corpo`)
-- My personal MacBook Air (`.#aldecaldo`)
+- My personal MacBook Air (`.#edgerunner`)
 
 ## Caveats
 

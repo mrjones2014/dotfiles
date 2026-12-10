@@ -83,16 +83,13 @@
           name = "mikoshi";
           homePath = ./home-manager/server.nix;
         };
-        edgerunner = mkHost {
-          name = "edgerunner";
-        };
       };
       darwinConfigurations = {
         corpo = mkDarwinHost {
           name = "corpo";
         };
-        aldecaldo = mkDarwinHost {
-          name = "aldecaldo";
+        edgerunner = mkDarwinHost {
+          name = "edgerunner";
         };
       };
       agenix-rekey = agenix-rekey.configure {

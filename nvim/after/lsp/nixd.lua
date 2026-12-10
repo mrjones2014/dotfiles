@@ -7,19 +7,19 @@ return {
       options = {
         nixos = {
           expr = string.format(
-            '(builtins.getFlake ("git+file://" + toString %s/git/dotfiles/.)).nixosConfigurations."edgerunner".options',
+            '(builtins.getFlake ("git+file://" + toString %s/git/dotfiles/.)).nixosConfigurations."mikoshi".options',
             vim.env.HOME
           ),
         },
         home_manager = {
           expr = string.format(
-            '(builtins.getFlake ("git+file://" + toString %s/git/dotfiles/.)).nixosConfigurations."edgerunner".modules.home-manager',
+            '(builtins.getFlake ("git+file://" + toString %s/git/dotfiles/.)).nixosConfigurations."mikoshi".options.home-manager.users.type.getSubOptions []',
             vim.env.HOME
           ),
         },
         nix_darwin = {
           expr = string.format(
-            '(builtins.getFlake ("git+file://" + toString %s/git/dotfiles/.)).darwinConfigurations."aldecaldo".options',
+            '(builtins.getFlake ("git+file://" + toString %s/git/dotfiles/.)).darwinConfigurations."edgerunner".options',
             vim.env.HOME
           ),
         },

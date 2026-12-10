@@ -13,9 +13,8 @@ jj git init --colocate # if you use Jujutsu
 | Host         | Type  | Description          |
 | ------------ | ----- | -------------------- |
 | `mikoshi`    | NixOS | Homelab server       |
-| `edgerunner` | NixOS | Desktop PC           |
 | `corpo`      | macOS | Work MacBook Pro     |
-| `aldecaldo`  | macOS | Personal MacBook Air |
+| `edgerunner` | macOS | Personal MacBook Air |
 
 ## NixOS
 
@@ -26,8 +25,8 @@ since we'll be installing GNOME anyway.
 Make sure to set up full disk encryption, and update the `fileSystems` options for the disks that are on your machine,
 and `hardware-configuration.nix` as needed.
 
-Simply run `NIX_CONFIG="experimental-features = nix-command flakes" sudo nixos-rebuild switch ~/git/dotfiles/.#edgerunner`
-(replacing `.#edgerunner` with your desired flake output target). After the first time, you can just run `nh os switch`.
+Simply run `NIX_CONFIG="experimental-features = nix-command flakes" sudo nixos-rebuild switch ~/git/dotfiles/.#mikoshi`
+(replacing `.#mikoshi` with your desired flake output target). After the first time, you can just run `nh os switch`.
 This uses [nix-community/nh](https://github.com/nix-community/nh).
 
 ## macOS
@@ -37,7 +36,7 @@ make sure to choose yes to enable flakes.
 Then, for the first install, you'll need to run `nix-darwin` as `sudo` via `nix run`:
 
 ```bash
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake $HOME/git/dotfiles/.#aldecaldo
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake $HOME/git/dotfiles/.#edgerunner
 ```
 
 After that, you can just run `nh darwin switch`.

@@ -69,13 +69,6 @@ If the host public key is initially unknown, agenix-rekey supports a dummy key
 for bootstrapping, but secrets will not decrypt until the actual public key is
 configured and the files are rekeyed and deployed again.
 
-For `edgerunner`, qBittorrent is temporarily disabled because its old
-WireGuard secret could not be decrypted. On reinstall, create a new Proton
-WireGuard config and encrypt it with
-`agenix edit secrets/proton_wireguard_conf_desktop.age`, update the host public
-key, and restore the qBittorrent settings in `hosts/edgerunner/default.nix`
-before rekeying. Keep the plaintext config out of the repo and Nix store.
-
 ## Recovery and rotation
 
 - **Master passphrase lost:** any old recipient private keys may still decrypt
