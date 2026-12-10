@@ -37,6 +37,7 @@
   dotfiles.unfree.packageNames = [
     "claude-code" # dependency of claude-agent-acp in the shared nvim config
   ];
+  dotfiles.tailscale.enable = true;
 
   powerManagement.cpuFreqGovernor = "performance";
 
