@@ -52,9 +52,7 @@
     ./shared.nix
     ./components/_1password-shell.nix
     ./components/agents
-    ./components/gnome
     ./components/terminal.nix
-    ./components/vicinae.nix
     ./components/zen.nix
   ];
 
