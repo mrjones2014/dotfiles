@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-1c5bff30.js";
+            window.path_to_searchindex_js = "searchindex-543ab7d2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a1d18e44.js"></script>
@@ -186,9 +186,8 @@ jj git init --colocate # if you use Jujutsu
 </thead>
 <tbody>
 <tr><td><code>mikoshi</code></td><td>NixOS</td><td>Homelab server</td></tr>
-<tr><td><code>edgerunner</code></td><td>NixOS</td><td>Desktop PC</td></tr>
 <tr><td><code>corpo</code></td><td>macOS</td><td>Work MacBook Pro</td></tr>
-<tr><td><code>aldecaldo</code></td><td>macOS</td><td>Personal MacBook Air</td></tr>
+<tr><td><code>edgerunner</code></td><td>macOS</td><td>Personal MacBook Air</td></tr>
 </tbody>
 </table>
 </div>
@@ -198,14 +197,14 @@ Once you’ve got your disks partitioned and NixOS installed, come back here and
 since we’ll be installing GNOME anyway.</p>
 <p>Make sure to set up full disk encryption, and update the <code>fileSystems</code> options for the disks that are on your machine,
 and <code>hardware-configuration.nix</code> as needed.</p>
-<p>Simply run <code>NIX_CONFIG="experimental-features = nix-command flakes" sudo nixos-rebuild switch ~/git/dotfiles/.#edgerunner</code>
-(replacing <code>.#edgerunner</code> with your desired flake output target). After the first time, you can just run <code>nh os switch</code>.
+<p>Simply run <code>NIX_CONFIG="experimental-features = nix-command flakes" sudo nixos-rebuild switch ~/git/dotfiles/.#mikoshi</code>
+(replacing <code>.#mikoshi</code> with your desired flake output target). After the first time, you can just run <code>nh os switch</code>.
 This uses <a href="https://github.com/nix-community/nh">nix-community/nh</a>.</p>
 <h2 id="macos"><a class="header" href="#macos">macOS</a></h2>
 <p>On macOS, first install <a href="https://lix.systems/install/#on-any-other-linuxmacos-system">Lix</a>, and when asked,
 make sure to choose yes to enable flakes.
 Then, for the first install, you’ll need to run <code>nix-darwin</code> as <code>sudo</code> via <code>nix run</code>:</p>
-<pre><code class="language-bash">sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake $HOME/git/dotfiles/.#aldecaldo
+<pre><code class="language-bash">sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake $HOME/git/dotfiles/.#edgerunner
 </code></pre>
 <p>After that, you can just run <code>nh darwin switch</code>.</p>
 <h2 id="managing-dotfiles"><a class="header" href="#managing-dotfiles">Managing Dotfiles</a></h2>
