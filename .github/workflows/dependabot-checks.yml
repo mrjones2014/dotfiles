@@ -12,7 +12,7 @@ jobs:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Check for duplicate flake inputs
         run: nix build .#checks.x86_64-linux.nix-flake-inputs --print-build-logs
       - name: Approve and enable auto-merge
