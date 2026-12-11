@@ -136,7 +136,7 @@ in
     };
   };
 
-  dotfiles.nginx.subdomains = {
+  services.nginx.subdomains = {
     # Web dashboard, and the backend the app links for Bot Mode.
     hermes-dashboard = {
       port = dashboardPort;

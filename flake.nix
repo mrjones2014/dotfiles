@@ -116,6 +116,9 @@
             lint-nix = pkgs.callPackage ./checks/lint-nix.nix { inherit pkgs self; };
             lint-lua = pkgs.callPackage ./checks/lint-lua.nix { inherit pkgs self; };
             nix-flake-inputs = pkgs.callPackage ./checks/flake-inputs.nix { };
+            tailscale-nginx = pkgs.callPackage ./checks/tailscale-nginx.nix {
+              config = self.nixosConfigurations.mikoshi.config;
+            };
           };
 
         devShells = {

@@ -22,8 +22,11 @@ in
     after = [ "zwave-js-ui.service" ];
     wants = [ "zwave-js-ui.service" ];
   };
-  dotfiles.nginx.subdomains = {
-    home.port = config.services.home-assistant.config.http.server_port;
+  services.nginx.subdomains = {
+    home = {
+      port = config.services.home-assistant.config.http.server_port;
+      tailscaleAccess = "household";
+    };
     zwave.port = zwave_ui_port;
   };
   dotfiles.proton-backup.jobs.home-assistant = {

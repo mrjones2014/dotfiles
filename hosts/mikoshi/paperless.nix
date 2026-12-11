@@ -1,6 +1,6 @@
 { config, ... }:
 {
-  dotfiles.nginx.subdomains.paperless = {
+  services.nginx.subdomains.paperless = {
     inherit (config.services.paperless) port;
     allowLargeUploads = true;
   };

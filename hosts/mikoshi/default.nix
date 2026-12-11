@@ -29,6 +29,7 @@
     ./homeassistant.nix
     ./hermes.nix
     ./scrypted.nix
+    ./tailscale-services.nix
     ../../nixos/ssh-server.nix
     ../../nixos/containers.nix
     ../../nixos/nixpkgs-config.nix

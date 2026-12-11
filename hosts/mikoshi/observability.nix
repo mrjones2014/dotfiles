@@ -16,7 +16,7 @@ let
   applyOverrides =
     overrides: subdomain:
     if lib.hasAttr subdomain overrides then overrides.${subdomain} else toTitleCase subdomain;
-  nginxSubdomains = config.dotfiles.nginx.subdomains;
+  nginxSubdomains = config.services.nginx.subdomains;
   subdomainOverrides = {
     # By default it will just capitalize the first letter
     # of the subdomain. Customize subdomain -> Title mapping here.
@@ -55,7 +55,7 @@ let
   ) nginxSubdomains;
 in
 {
-  dotfiles.nginx.subdomains = {
+  services.nginx.subdomains = {
     uptime.port = gatusPort;
     dashdot.port = dashdotPort;
     homarr = {

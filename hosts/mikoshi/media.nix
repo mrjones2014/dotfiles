@@ -19,16 +19,25 @@ in
       MaxActiveUploads = -1;
     };
   };
-  dotfiles.nginx.subdomains = {
+  services.nginx.subdomains = {
     qbittorrent = {
       address = config.dotfiles.qbittorrent.namespaceAddress;
       port = config.dotfiles.qbittorrent.webuiPort;
     };
     # jellyfin doesn't let you configure port via Nix, so just use the default value here
     # see: https://jellyfin.org/docs/general/networking/index.html
-    jellyfin.port = 8096;
-    seerr.port = config.services.seerr.port;
-    jellyseerr.redirectTo = "https://seerr.mjones.network";
+    jellyfin = {
+      port = 8096;
+      tailscaleAccess = "media";
+    };
+    seerr = {
+      port = config.services.seerr.port;
+      tailscaleAccess = "media";
+    };
+    jellyseerr = {
+      redirectTo = "https://seerr.mjones.network";
+      tailscaleAccess = "media";
+    };
     prowlarr = {
       inherit (config.services.prowlarr.settings.server) port;
       useLongerTimeout = true;
