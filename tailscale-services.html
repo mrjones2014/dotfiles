@@ -1,0 +1,430 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Tailscale Services - mjones.network</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="./src/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-d5236bfc.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-7d1f759b.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">mjones.network</h1>
+
+                    <div class="right-buttons">
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="tailscale-services-on-mikoshi"><a class="header" href="#tailscale-services-on-mikoshi">Tailscale Services on Mikoshi</a></h1>
+<p>Three Tailscale Services provide separate access boundaries. Each accepts TCP
+443 and forwards the original TLS connection to nginx on Mikoshi:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Service</th><th>nginx destination</th><th>Intended access</th></tr>
+</thead>
+<tbody>
+<tr><td><code>svc:admin</code></td><td>Shared listener on <code>127.0.0.1:443</code></td><td>Owner only</td></tr>
+<tr><td><code>svc:household</code></td><td>Isolated listener on <code>127.0.0.1:41009</code></td><td>Owner and household</td></tr>
+<tr><td><code>svc:media</code></td><td>Isolated listener on <code>127.0.0.1:41010</code></td><td>Owner, household users, and <code>tag:media</code> devices</td></tr>
+</tbody>
+</table>
+</div>
+<p>The shared <code>svc:admin</code> listener can serve every nginx vhost, so it must remain
+owner-only. An unexpected HTTP Host on an isolated listener is rejected with
+HTTP 421. Anyone granted access to <code>svc:media</code> can reach both Jellyfin and
+Seerr; the applications’ own logins still apply. The <code>household</code> access level
+uses the <code>svc:household</code> Service name and groups services intended for your direct
+household.</p>
+<p>These restrictions apply only to the Tailscale path. Existing LAN and WireGuard
+paths remain unchanged and may provide broader access.</p>
+<h2 id="first-time-setup"><a class="header" href="#first-time-setup">First-time setup</a></h2>
+<h3 id="1-define-the-services"><a class="header" href="#1-define-the-services">1. Define the Services</a></h3>
+<p>In <a href="https://login.tailscale.com/admin/services">Tailscale Services</a>, select
+<strong>Advertise → Define a Service</strong>. Create these names with endpoint <code>tcp:443</code>;
+Tailscale displays them with the <code>svc:</code> prefix:</p>
+<pre><code class="language-text">admin
+household
+media
+</code></pre>
+<p>Defining a Service assigns it a virtual IP but does not grant access. These
+are web endpoints only; Samba, SSH, DNS, HomeKit and other LAN services are
+not exposed as Tailscale Services here.</p>
+<h3 id="2-configure-the-policy"><a class="header" href="#2-configure-the-policy">2. Configure the policy</a></h3>
+<p>In <a href="https://login.tailscale.com/admin/acls">Access controls</a>, define
+<code>tag:mikoshi</code> for the host and <code>tag:media</code> for the network appliances at your
+parents’ and sister’s homes. Invite household members as separate users and use
+their actual Tailscale logins in the policy. Do not share the owner’s account
+with them.</p>
+<p>Save a copy of the current policy and verify WireGuard or local console access
+before changing it. Tagging Mikoshi changes it from a user-owned to a tag-owned
+device, so user-ownership-based rules such as <code>autogroup:self</code> no longer apply.</p>
+<p>Merge rules with the existing policy rather than replacing it without review:</p>
+<ul>
+<li>My user-owned devices: access to Mikoshi and all three Services.</li>
+<li>Household user accounts: <code>svc:household</code> and <code>svc:media</code> on TCP 443.</li>
+<li><code>tag:media</code>: <code>svc:media</code> on TCP 443.</li>
+</ul>
+<p>For example, the relevant portions of a policy could look like this. Replace
+the example login and merge the entries into your existing <code>tagOwners</code> and
+<code>grants</code>; this is <strong>not</strong> a complete policy to paste over the existing one:</p>
+<pre><code class="language-json">{
+  "tagOwners": {
+    "tag:mikoshi": ["autogroup:owner"],
+    "tag:media": ["autogroup:owner"]
+  },
+  "grants": [
+    { "src": ["autogroup:owner"], "dst": ["*"], "ip": ["*"] },
+    { "src": ["user@example.com"], "dst": ["svc:household", "svc:media"], "ip": ["tcp:443"] },
+    {
+      "src": ["tag:media"],
+      "dst": ["svc:media"],
+      "ip": ["tcp:443"]
+    }
+  ]
+}
+</code></pre>
+<p><code>autogroup:owner</code> identifies the owner’s user-owned devices, not tagged nodes.
+The <code>household</code>/<code>media</code> names group nginx vhosts; they do <strong>not</strong> create or
+enforce tailnet grants. Household includes media only because the policy
+explicitly grants household users both Services. <code>tag:media</code> identifies
+devices; it is distinct from the <code>svc:media</code> destination and the <code>media</code>
+nginx access level despite sharing the name.
+Remove or narrow any rule that grants other identities access to <code>svc:household</code>, or
+grants a <code>tag:media</code> device or household user broader access than intended. Check
+both <code>acls</code> and <code>grants</code>, including wildcard, group and tagged-device rules:
+Tailscale combines them, and a more specific grant cannot override an allow-all
+rule. Preserve other required device, routing and SSH rules. If the family
+routers or household users must use Mikoshi’s AdGuard DNS over the tailnet,
+separately grant the appropriate source TCP and UDP port 53 to <code>tag:mikoshi</code>
+and verify the DNS configuration.</p>
+<p>Add <a href="https://tailscale.com/docs/reference/syntax/policy-file#tests">policy tests</a>
+before saving. After replacing the example login, merge the entries from this
+array into the existing <code>tests</code> array:</p>
+<pre><code class="language-json">[
+  {
+    "src": "tag:media",
+    "proto": "tcp",
+    "accept": ["svc:media:443"],
+    "deny": ["svc:household:443", "svc:admin:443", "tag:mikoshi:22", "tag:mikoshi:443", "tag:mikoshi:445"]
+  },
+  {
+    "src": "user@example.com",
+    "proto": "tcp",
+    "accept": ["svc:household:443", "svc:media:443"],
+    "deny": ["svc:admin:443", "tag:mikoshi:22", "tag:mikoshi:443", "tag:mikoshi:445"]
+  }
+]
+</code></pre>
+<p>Also add tests using your own actual login to ensure you can reach the Services
+and Mikoshi’s SSH port, and test that any other existing user or tagged identity
+is denied <code>svc:household</code>. These examples test the Tailscale network path, not access
+through WireGuard or the LAN.</p>
+<h3 id="3-tag-deploy-and-approve"><a class="header" href="#3-tag-deploy-and-approve">3. Tag, deploy, and approve</a></h3>
+<p>After the Services and access policy exist, apply <code>tag:mikoshi</code> to Mikoshi in
+<strong>Machines</strong> and verify your access. Then deploy the Nix configuration:</p>
+<pre><code class="language-sh">nh os switch
+</code></pre>
+<p>The NixOS module applies <code>tailscale serve set-config --all</code>, replacing all
+Tailscale Service endpoint mappings hosted by this daemon, including any
+configured manually. It does not create Services or change the tailnet policy.</p>
+<p>In <strong>Services</strong>, open each Service and approve Mikoshi as a host. An optional
+<code>autoApprovers.services</code> policy can approve <code>tag:mikoshi</code> automatically instead.
+Check that each Service shows as connected and inspect Mikoshi if it does not:</p>
+<pre><code class="language-sh">systemctl status tailscale-serve.service
+journalctl -u tailscale-serve.service -b
+tailscale serve get-config --all
+</code></pre>
+<p>If the unit failed before Tailscale was logged in or while prerequisites were
+missing, resolve the reported problem and run
+<code>sudo systemctl restart tailscale-serve.service</code> to reapply the configuration.</p>
+<p>Enroll the family routers as <code>tag:media</code> devices only after the restrictive
+policy is in place. Use a tagged enrollment key if the router supports it. If
+enrolling it as the owner and tagging it afterward, keep its clients isolated
+from Tailscale until the tag is applied and verified; the untagged router would
+otherwise inherit the owner’s access.</p>
+<p>If LAN clients use a router’s Tailscale connection, enable and verify its
+routing/masquerading: Tailscale must see traffic as coming from the tagged
+router for that grant to apply. Everyone using that connection shares the
+router’s access; the tag does not identify individual people. Household members
+need their own Tailscale connection to use their individual household grants.</p>
+<h3 id="4-test-without-changing-dns"><a class="header" href="#4-test-without-changing-dns">4. Test without changing DNS</a></h3>
+<p>From a Tailscale-connected device allowed to use media, replace <code>&lt;MEDIA_IP&gt;</code>
+with the Service’s IPv4 address and run:</p>
+<pre><code class="language-sh">curl --resolve 'jellyfin.mjones.network:443:&lt;MEDIA_IP&gt;' \
+  https://jellyfin.mjones.network/
+</code></pre>
+<p>This connects to the Service IP but sends the vanity hostname for TLS and
+HTTP. Connecting to <code>https://&lt;MEDIA_IP&gt;/</code> directly does not match the wildcard
+certificate. Test <code>seerr</code> using the same media IP, <code>home</code> using the <code>household</code>
+Service IP, and admin hostnames against the <code>admin</code> Service IP.</p>
+<p>Verify isolation on a restricted Service IP. Both an unexpected HTTP Host and
+an unexpected TLS name/HTTP Host must return 421, not another app:</p>
+<pre><code class="language-sh">curl -i --resolve 'jellyfin.mjones.network:443:&lt;MEDIA_IP&gt;' \
+  -H 'Host: paperless.mjones.network' https://jellyfin.mjones.network/
+curl -i --resolve 'paperless.mjones.network:443:&lt;MEDIA_IP&gt;' \
+  https://paperless.mjones.network/
+</code></pre>
+<p>Check the <code>jellyseerr</code> redirect with the media Service IP:</p>
+<pre><code class="language-sh">curl -I --resolve 'jellyseerr.mjones.network:443:&lt;MEDIA_IP&gt;' \
+  https://jellyseerr.mjones.network/
+</code></pre>
+<p>It should return 301 with a <code>Location</code> under <code>https://seerr.mjones.network</code>.
+Test from the actual identities too: household users can reach <code>svc:household</code> and
+<code>svc:media</code>; each tagged router can reach <code>svc:media</code> but not Home Assistant,
+<code>svc:admin</code>, or Mikoshi’s general endpoint. A DNS failure alone does not prove
+a connection is denied. Check that the original LAN listener, WireGuard access,
+HomeKit, and application-specific behavior such as WebSockets still work.</p>
+<h3 id="5-move-dns-later"><a class="header" href="#5-move-dns-later">5. Move DNS later</a></h3>
+<p>Keep the existing Cloudflare records until the travel router <strong>and its LAN
+clients</strong> can reach the Tailscale Service IPs. Check home devices that don’t run
+Tailscale too. Then point the restricted hostnames at their respective Service
+IPv4 addresses using <strong>DNS-only</strong> Cloudflare A records. The remaining admin
+hostnames can point to the admin Service IP; <code>jellyfin</code>, <code>seerr</code> and <code>jellyseerr</code>
+use the media Service IP. Existing exact-name DNS records take precedence over a
+wildcard, so review the zone first. Test for DNS-rebinding protection, allow
+for DNS caching, and keep WireGuard available while migrating.</p>
+<h2 id="add-a-web-application"><a class="header" href="#add-a-web-application">Add a web application</a></h2>
+<p>Declare the vhost and its intended access level together:</p>
+<pre><code class="language-nix">services.nginx.subdomains.example = {
+  port = 12345;
+  tailscaleAccess = "household";
+};
+</code></pre>
+<p><code>tailscaleAccess</code> defaults to <code>"admin"</code>. Use <code>"household"</code> for the owner and
+household users, or <code>"media"</code> for those users plus the <code>tag:media</code> devices,
+provided the Tailscale policy grants that access. The nginx module groups each
+vhost into its level’s listener and declares the corresponding Tailscale
+Service. Give redirect vhosts their intended level explicitly too; they do not
+automatically inherit the target’s level.</p>
+<p>The stable listener ports and Service names are configured once in
+<code>hosts/mikoshi/tailscale-services.nix</code>. An app using an existing access level
+needs no new Tailscale Service. For a new access level, define a unique port
+and Service name there, create the Service in Tailscale, and update the grants
+and policy tests. Do not renumber existing ports; verify that nothing else on
+Mikoshi uses a new port. Only levels assigned to at least one vhost are
+advertised: moving or removing the last vhost withdraws that level’s host-side
+endpoint on the next switch, so migrate DNS and clients first.</p>
+<p>Run <code>nh os switch</code>, approve Mikoshi as the Service host if needed, and test
+the virtual IP and forged-host isolation as above. Only when clients can route
+to it, create or update the hostname’s DNS-only Cloudflare A record. Existing
+exact-name records take precedence over a wildcard; check the zone first.</p>
+<p>Nix checks that access levels have unique listener ports and Service names; it
+cannot detect an unrelated process already using a port on the running host.
+The <code>tailscale-nginx</code> flake check validates mappings and vhost isolation, but
+does not replace runtime or Tailscale-policy tests. The older
+<code>dotfiles.nginx.subdomains</code> name remains an alias for compatibility.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="proton-backups.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ublock-filters.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="proton-backups.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ublock-filters.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
