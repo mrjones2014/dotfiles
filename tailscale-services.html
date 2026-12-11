@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-4c5ead4c.js";
+            window.path_to_searchindex_js = "searchindex-db8926b6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7d1f759b.js"></script>
@@ -216,14 +216,11 @@ Mikoshi uses a new port. Only levels assigned to at least one vhost are
 advertised: moving or removing the last vhost withdraws that level’s host-side
 endpoint on the next switch, so migrate DNS and clients first.</p>
 <p>Run <code>nh os switch</code>, approve Mikoshi as the Service host if needed, and test
-the virtual IP and forged-host isolation as above. Only when clients can route
-to it, create or update the hostname’s DNS-only Cloudflare A record. Existing
-exact-name records take precedence over a wildcard; check the zone first.</p>
+the virtual IP.</p>
 <p>Nix checks that access levels have unique listener ports and Service names; it
 cannot detect an unrelated process already using a port on the running host.
 The <code>tailscale-nginx</code> flake check validates mappings and vhost isolation, but
-does not replace runtime or Tailscale-policy tests. The older
-<code>dotfiles.nginx.subdomains</code> name remains an alias for compatibility.</p>
+does not replace runtime or Tailscale-policy tests.</p>
 
                     </main>
 
