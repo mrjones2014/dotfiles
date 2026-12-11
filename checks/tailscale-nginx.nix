@@ -6,6 +6,13 @@ let
   services = config.services.tailscale.serve.services;
   vhosts = nginx.virtualHosts;
   names = builtins.attrNames subdomains;
+  dnsRules = config.services.adguardhome.settings.user_rules;
+  serviceIPs = import ../hosts/mikoshi/tailscale-service-ips.nix;
+  expectedDNSRule =
+    name: site:
+    "|${name}.mjones.network|$dnsrewrite=NOERROR;A;${
+      serviceIPs.${site.tailscaleAccess}
+    },client=100.64.0.0/10";
 
   isolated =
     name:
@@ -46,6 +53,10 @@ assert lib.assertMsg (lib.all (
 ) names) "A Tailscale nginx listener has no matching Service";
 assert lib.assertMsg (lib.all isolated names)
   "A Tailscale nginx listener is not isolated or does not match its vhost";
+assert lib.assertMsg (lib.all
+  (name: builtins.elem (expectedDNSRule name nginx.subdomains.${name}) dnsRules)
+  (builtins.attrNames nginx.subdomains)
+) "Every nginx subdomain must have a Tailscale-only DNS rewrite for its access level";
 assert lib.assertMsg (
   nginx.tailscale.accessLevels.household.serviceName == "household"
   && nginx.subdomains.home.tailscaleAccess == "household"

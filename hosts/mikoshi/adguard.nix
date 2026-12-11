@@ -1,3 +1,4 @@
+{ config, lib, ... }:
 let
   filterLists = [
     # The Big List of Hacked Malware Web Sites
@@ -10,6 +11,15 @@ let
     "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt"
   ];
   webuiPort = 9003;
+  serviceIPs = import ./tailscale-service-ips.nix;
+  tailscaleDNSRules = lib.mapAttrsToList (
+    name: site:
+    let
+      ip =
+        serviceIPs.${site.tailscaleAccess} or (throw "No Tailscale Service IP for ${site.tailscaleAccess}");
+    in
+    "|${name}.mjones.network|$dnsrewrite=NOERROR;A;${ip},client=100.64.0.0/10"
+  ) config.services.nginx.subdomains;
 in
 {
   networking.firewall = {
@@ -59,7 +69,8 @@ in
         "||telemetry.1passwordservices.com^"
         "||core-sentry.1passwordservices.com^"
         "||b5x-sentry.1passwordservices.com^"
-      ];
+      ]
+      ++ tailscaleDNSRules;
     };
   };
 }
