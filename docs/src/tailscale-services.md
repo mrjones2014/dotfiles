@@ -47,12 +47,9 @@ advertised: moving or removing the last vhost withdraws that level's host-side
 endpoint on the next switch, so migrate DNS and clients first.
 
 Run `nh os switch`, approve Mikoshi as the Service host if needed, and test
-the virtual IP and forged-host isolation as above. Only when clients can route
-to it, create or update the hostname's DNS-only Cloudflare A record. Existing
-exact-name records take precedence over a wildcard; check the zone first.
+the virtual IP. 
 
 Nix checks that access levels have unique listener ports and Service names; it
 cannot detect an unrelated process already using a port on the running host.
 The `tailscale-nginx` flake check validates mappings and vhost isolation, but
-does not replace runtime or Tailscale-policy tests. The older
-`dotfiles.nginx.subdomains` name remains an alias for compatibility.
+does not replace runtime or Tailscale-policy tests.
