@@ -8,8 +8,10 @@
 
     networking.firewall.trustedInterfaces = [ config.services.tailscale.interfaceName ];
 
-    systemd.services.tailscaled.environment = lib.mkIf (config.networking.firewall.backend == "nftables") {
-      TS_DEBUG_FIREWALL_MODE = "nftables";
-    };
+    systemd.services.tailscaled.environment =
+      lib.mkIf (config.networking.firewall.backend == "nftables")
+        {
+          TS_DEBUG_FIREWALL_MODE = "nftables";
+        };
   };
 }
