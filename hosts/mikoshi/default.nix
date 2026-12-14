@@ -27,7 +27,6 @@
     ./paperless.nix
     ./adguard.nix
     ./homeassistant.nix
-    ./hermes.nix
     ./scrypted.nix
     ./tailscale-services.nix
     ../../nixos/ssh-server.nix
