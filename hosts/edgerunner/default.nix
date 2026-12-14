@@ -9,8 +9,7 @@
   system.stateVersion = 6;
   dotfiles.tailscale.enable = true;
   homebrew.casks = [
+    "lumo"
     "proton-mail-bridge"
-    "todoist-app"
-    "unifi-identity-endpoint"
   ];
 }
