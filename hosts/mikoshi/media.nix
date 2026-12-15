@@ -131,6 +131,7 @@ in
       ports = [ "${toString profilarr_port}:${toString profilarr_port}" ];
       volumes = [ "${profilarr_data_dir}:/config" ];
       environment = {
+        ORIGIN = "https://profilarr.mjones.network";
         PUID = toString config.users.users.profilarr.uid;
         PGID = toString config.users.groups.profilarr.gid;
         TZ = "Etc/UTC";
