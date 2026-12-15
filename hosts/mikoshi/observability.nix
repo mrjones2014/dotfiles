@@ -92,6 +92,7 @@ in
   };
 
   virtualisation.oci-containers.containers.dashdot = {
+    autoStart = true;
     image = "mauricenino/dashdot";
     ports = [ "${toString dashdotPort}:3001" ];
     volumes = [ "/:/mnt/host:ro" ];
