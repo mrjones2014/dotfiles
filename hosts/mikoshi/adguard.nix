@@ -12,6 +12,11 @@ let
   ];
   webuiPort = 9003;
   serviceIPs = import ./tailscale-service-ips.nix;
+  ip = import ./ip.nix;
+  # mikoshi's own tailnet device IP, serves as the tailnet-wide resolver and the
+  # target of the AdGuard DNS rewrites for Tailscale clients (see
+  # docs/src/tailscale-services.md). Must remain in bind_hosts.
+  mikoshiTailnetIp = "100.127.129.1";
   tailscaleDNSRules = lib.mapAttrsToList (
     name: site:
     let
@@ -40,6 +45,13 @@ in
         }
       ];
       dns = {
+        # Bind only the interfaces that actually serve DNS clients, instead of
+        # *:53, leaving port 53 free on the podman bridge lets aardvark-dns
+        # bind 10.88.0.1:53 natively (no dns_bind_port workaround, no DNAT).
+        bind_hosts = [
+          ip
+          mikoshiTailnetIp
+        ];
         upstream_dns = [
           "https://base.dns.mullvad.net/dns-query"
           "https://dns.quad9.net/dns-query"
