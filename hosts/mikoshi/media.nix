@@ -3,6 +3,9 @@ let
   cleanuparr_port = 11011;
   cleanuparr_data_dir = "/var/lib/cleanuparr";
   cleanuparr_guid = 1432;
+  profilarr_guid = 1456;
+  profilarr_data_dir = "/var/lib/profilarr";
+  profilarr_port = 6868;
   ip = import ./ip.nix;
 in
 {
@@ -55,6 +58,7 @@ in
       useLongerTimeout = true;
     };
     cleanuparr.port = cleanuparr_port;
+    profilarr.port = profilarr_port;
   };
   services = {
     jellyfin = {
@@ -73,40 +77,69 @@ in
     bazarr.enable = true;
   };
 
-  # cleanuparr
+  # cleanuparr + profilarr container users
   users = {
-    users.cleanuparr = {
-      isSystemUser = true;
-      group = "cleanuparr";
-      uid = cleanuparr_guid;
+    users = {
+      cleanuparr = {
+        isSystemUser = true;
+        group = "cleanuparr";
+        uid = cleanuparr_guid;
+      };
+      profilarr = {
+        isSystemUser = true;
+        group = "profilarr";
+        uid = profilarr_guid;
+      };
     };
-    groups.cleanuparr.gid = cleanuparr_guid;
+    groups = {
+      cleanuparr.gid = cleanuparr_guid;
+      profilarr.gid = profilarr_guid;
+    };
   };
 
   systemd.tmpfiles.rules = [
     "d ${cleanuparr_data_dir} 0750 cleanuparr cleanuparr -"
+    "d ${profilarr_data_dir} 0750 profilarr profilarr -"
   ];
+  virtualisation.oci-containers.containers = {
+    cleanuparr = {
+      image = "ghcr.io/cleanuparr/cleanuparr:latest";
+      autoStart = true;
+      ports = [ "${toString cleanuparr_port}:11011" ];
+      volumes = [
+        "${cleanuparr_data_dir}:/config"
+        "/mnt/jellyfin/media:/mnt/jellyfin/media"
+      ];
 
-  virtualisation.oci-containers.containers.cleanuparr = {
-    image = "ghcr.io/cleanuparr/cleanuparr:latest";
-    autoStart = true;
-    ports = [ "${toString cleanuparr_port}:11011" ];
-    volumes = [
-      "${cleanuparr_data_dir}:/config"
-      "/mnt/jellyfin/media:/mnt/jellyfin/media"
-    ];
+      environment = {
+        PORT = toString cleanuparr_port;
+        PUID = toString config.users.users.cleanuparr.uid;
+        PGID = toString config.users.groups.cleanuparr.gid;
+        TZ = "Etc/UTC";
+      };
 
-    environment = {
-      PORT = toString cleanuparr_port;
-      PUID = toString config.users.users.cleanuparr.uid;
-      PGID = toString config.users.groups.cleanuparr.gid;
-      TZ = "Etc/UTC";
+      extraOptions = [
+        "--add-host=sonarr.mjones.network:${ip}"
+        "--add-host=radarr.mjones.network:${ip}"
+        "--add-host=qbittorrent.mjones.network:${ip}"
+      ];
     };
 
-    extraOptions = [
-      "--add-host=sonarr.mjones.network:${ip}"
-      "--add-host=radarr.mjones.network:${ip}"
-      "--add-host=qbittorrent.mjones.network:${ip}"
-    ];
+    profilarr = {
+      image = "ghcr.io/dictionarry-hub/profilarr:latest";
+      autoStart = true;
+      ports = [ "${toString profilarr_port}:${toString profilarr_port}" ];
+      volumes = [ "${profilarr_data_dir}:/config" ];
+      environment = {
+        PUID = toString config.users.users.profilarr.uid;
+        PGID = toString config.users.groups.profilarr.gid;
+        TZ = "Etc/UTC";
+        UMASK = "022";
+      };
+      extraOptions = [
+        "--add-host=sonarr.mjones.network:${ip}"
+        "--add-host=radarr.mjones.network:${ip}"
+      ];
+    };
   };
 }
