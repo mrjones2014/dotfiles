@@ -76,11 +76,14 @@ in
       user_rules = [
         "@@||godotengine.org^$important,document"
         "||comparative-mollusk-y0a4rcrnmuyekxc7u0ajsvh7.herokudns.com^"
-        "||telemetry.affine.run^"
         "||data.1passwordservices.com^"
         "||telemetry.1passwordservices.com^"
         "||core-sentry.1passwordservices.com^"
         "||b5x-sentry.1passwordservices.com^"
+        "||web-ui-sentry.1passwordservices.com^"
+        "||sst.1passwordservices.com^"
+        "||ctel.1passwordservices.com^"
+        "||csp.1passwordservices.com^"
       ]
       ++ tailscaleDNSRules;
     };
