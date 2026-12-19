@@ -1,8 +1,8 @@
-{ inputs, ... }: {
+{ inputs, config, ... }: {
   imports = [ inputs.rex.nixosModules.default ];
   services.rex.loginServer = {
     enable = true;
-    accounts.mat.principals = [ "tailscale:mrjones2014@github" ];
+    accounts.${config.users.users.mat.name}.principals = [ "tailscale:mrjones2014@github" ];
     tailscaleServe.enable = true;
   };
 }
