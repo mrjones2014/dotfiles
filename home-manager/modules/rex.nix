@@ -29,7 +29,7 @@
         end
 
         for key, direction in pairs({ h = 'left', j = 'down', k = 'up', l = 'right' }) do
-          rex.bind('cmd+' .. key, 'pane.split', { direction = 'right' })
+          rex.bind('cmd+' .. key, 'pane.split', { direction = direction })
           rex.bind('ctrl+' .. key, function(ctx)
             if is_vim(ctx) then
               return false
