@@ -57,7 +57,7 @@ in
       wireguardConfigFile = config.age.secrets.wireguard_conf.path;
       inherit (cfg) namespaceAddress;
       inherit (cfg) namespaceAddressIPv6;
-      accessibleFrom = [
+      allowedIngress = [
         "192.168.1.0/24"
       ];
       portMappings = [
