@@ -28,11 +28,14 @@ end
 return {
   {
     'mrjones2014/smart-splits.nvim',
-    dependencies = { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux', dev = true },
+    dependencies = {
+      { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux', dev = true },
+      { 'rawnly/smart-splits-backend-rex' },
+    },
     dev = true,
     lazy = false,
     opts = {
-      mux = { backend = 'smart-splits-backend-tmux' },
+      mux = { backend = { 'smart-splits-backend-rex', 'smart-splits-backend-tmux' } },
       swap = { move_cursor = true },
       diagnostic = { enabled = true },
     },

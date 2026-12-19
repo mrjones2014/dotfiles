@@ -45,7 +45,7 @@ in
 
   programs = {
     tmux = {
-      enable = true;
+      enable = config.dotfiles.work;
       baseIndex = 1;
       historyLimit = 50000;
       mouse = true;
@@ -125,10 +125,12 @@ in
       '';
     };
 
-    fish.interactiveShellInit = lib.mkBefore ''
-      if not set -q TMUX; and not set -q NO_TMUX
-          exec ${tmux} new-session -A -s 0
-      end
-    '';
+    fish.interactiveShellInit = lib.mkIf config.programs.tmux.enable (
+      lib.mkBefore ''
+        if not set -q TMUX; and not set -q NO_TMUX
+            exec ${tmux} new-session -A -s 0
+        end
+      ''
+    );
   };
 }
