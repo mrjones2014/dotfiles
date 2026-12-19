@@ -25,7 +25,7 @@
   };
 
   imports = [
-    (import ../nixos/nix-conf.nix { isHomeManager = true; })
+    (import ../nix/nix-conf.nix { isHomeManager = true; })
     ./modules
     ./components/theme.nix
     ./components/fish.nix

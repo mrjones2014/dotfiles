@@ -5,7 +5,7 @@
 {
   imports = [
     ./modules
-    (import ./nix-conf.nix { isHomeManager = false; })
+    (import ../nix/nix-conf.nix { isHomeManager = false; })
   ];
   i18n = {
     # for unicode input

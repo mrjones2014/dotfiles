@@ -1,11 +1,11 @@
 { pkgs, ... }:
 {
   imports = [
-    ../nixos/nixpkgs-config.nix
+    (import ../nix/nix-conf.nix { isHomeManager = false; })
+    ../nix/nixpkgs-config.nix
     ../nixos/modules/_1password.nix
     ../nixos/modules/tailscale.nix
     ../nixos/modules/unfree.nix
-    (import ../nixos/nix-conf.nix { isHomeManager = false; })
     ./settings.nix
     ./tailscale.nix
   ];

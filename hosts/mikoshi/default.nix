@@ -1,4 +1,4 @@
-{
+{ lib, ... }: {
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #
@@ -20,18 +20,19 @@
   age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDXHRx83f5MWdhcEHXduTINyUu6yqd2eOgZHE0XNYFlO root@homelab";
 
   imports = [
+    ../../nix/nixpkgs-config.nix
+    ./adguard.nix
+    ./containers.nix
     ./hardware-configuration.nix
+    ./homeassistant.nix
     ./media.nix
     ./nas.nix
     ./observability.nix
     ./paperless.nix
-    ./adguard.nix
-    ./homeassistant.nix
+    ./rex.nix
     ./scrypted.nix
+    ./ssh-server.nix
     ./tailscale-services.nix
-    ../../nixos/ssh-server.nix
-    ../../nixos/containers.nix
-    ../../nixos/nixpkgs-config.nix
   ];
 
   dotfiles.unfree.packageNames = [
