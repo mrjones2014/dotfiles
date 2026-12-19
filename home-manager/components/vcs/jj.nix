@@ -13,7 +13,7 @@ in
   programs.jujutsu = {
     enable = true;
     gh = {
-      enable = true;
+      enable = !config.dotfiles.headless;
       settings = {
         pr_create_template = ''if(description, "- " ++ description.trim_end() ++ "\n\n")'';
         gh_askpass = [
