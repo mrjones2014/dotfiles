@@ -24,4 +24,5 @@
   imports = [
     ./shared.nix
   ];
+  xdg.configFile."rex/init.lua".source = ../home-manager/modules/rex.lua;
 }

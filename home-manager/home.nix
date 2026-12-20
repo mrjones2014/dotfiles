@@ -62,5 +62,5 @@
     home-manager.enable = true;
   };
 
-  dotfiles.rex.enable = !config.dotfiles.headless && !config.dotfiles.work;
+  dotfiles.rex.enable = !config.dotfiles.work;
 }
