@@ -1,16 +1,13 @@
-# Cross-system (NixOS + nix-darwin) 1Password module.
-# Linux-only pieces live in _1password-linux.nix, which only the NixOS
-# aggregator imports, the options it sets don't exist on nix-darwin.
+# NixOS-only companion to _1password.nix (see note there).
 { config, lib, ... }:
-let
-  cfg = config.dotfiles._1password;
-in
 {
-  options.dotfiles._1password.enable = lib.mkEnableOption "1Password GUI + CLI";
-
-  config = lib.mkIf cfg.enable {
-    dotfiles.unfree.packageNames = [ "1password" ];
-    programs._1password.enable = true;
-    programs._1password-gui.enable = true;
+  config = lib.mkIf config.dotfiles._1password.enable {
+    programs._1password-gui.polkitPolicyOwners = [ "mat" ];
+    environment.etc."1password/custom_allowed_browsers" = {
+      text = ''
+        zen
+      '';
+      mode = "0755";
+    };
   };
 }

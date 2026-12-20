@@ -3,9 +3,8 @@
   imports = [
     (import ../nix/nix-conf.nix { isHomeManager = false; })
     ../nix/nixpkgs-config.nix
-    ../nixos/modules/_1password.nix
-    ../nixos/modules/tailscale.nix
-    ../nixos/modules/unfree.nix
+    ../nix/_1password.nix
+    ../nix/unfree.nix
     ./settings.nix
     ./tailscale.nix
   ];
