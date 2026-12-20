@@ -3,6 +3,6 @@
   services.rex.loginServer = {
     enable = true;
     accounts.${config.users.users.mat.name}.principals = [ "tailscale:mrjones2014@github" ];
-    tailscaleServe.enable = true;
+    extraListen = [ "tailnet://:7297" ];
   };
 }
