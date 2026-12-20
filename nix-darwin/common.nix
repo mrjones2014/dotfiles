@@ -47,6 +47,7 @@
     casks = [
       "alfred"
       "ollama-app"
+      "waterfox"
     ];
   };
 }

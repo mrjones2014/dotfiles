@@ -7,7 +7,6 @@
   };
   # Work-specific homebrew casks
   homebrew.casks = [
-    "waterfox"
     "xcodes-app"
     "docker-desktop"
   ];
