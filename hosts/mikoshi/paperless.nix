@@ -3,6 +3,7 @@
   services.nginx.subdomains.paperless = {
     inherit (config.services.paperless) port;
     allowLargeUploads = true;
+    tailscaleAccess = "household";
   };
   age.secrets.paperless_admin_pw = {
     rekeyFile = ../../secrets/paperless_admin_pw.age;
