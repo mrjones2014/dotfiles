@@ -5,6 +5,7 @@
     services.tailscale = {
       enable = true;
       openFirewall = true;
+      interfaceName = lib.mkDefault "tailscale0";
     };
 
     networking.firewall.trustedInterfaces = [ config.services.tailscale.interfaceName ];
