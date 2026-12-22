@@ -24,6 +24,8 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
 	end)
 end
 
+rex.bind("cmd+shift+r", "client.tab.rename")
+
 local SCRATCH = "scratch"
 local TERMINAL = "com.superlogical.terminal"
 local return_to = {} -- session + window -> pane that was focused
