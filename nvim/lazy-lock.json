@@ -65,6 +65,7 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
   "resession.nvim": { "branch": "master", "commit": "cc819b0489938d03e4f3532a583354f0287c015b" },
+  "rex-luals": { "branch": "main", "commit": "894647a7b0910baf7b28a7ed607b72776947dd0b" },
   "rustaceanvim": { "branch": "master", "commit": "df10b902a13c4dc4283370c8b1f894dee52c4c7f" },
   "schemastore.nvim": { "branch": "main", "commit": "1d0f91de33e3c508cd872129332704a4201d262c" },
   "smart-splits-backend-rex": { "branch": "master", "commit": "13950be0566162a54d8e5225dadf6de2399e2ea4" },

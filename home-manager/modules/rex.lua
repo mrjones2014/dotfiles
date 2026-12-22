@@ -31,10 +31,11 @@ local return_to = {} -- session + window -> pane that was focused
 rex.action({
 	name = "scratch_toggle",
 	title = "Toggle Scratch Terminal",
-	run = function(ctx, args)
+	run = function(ctx, _)
 		local listed, err = rex.session.list_blocks({})
 		if not listed then
-			return nil, err
+			error(err)
+			return nil
 		end
 
 		-- Find the current tab using the block that invoked this action.
@@ -47,7 +48,8 @@ rex.action({
 		end
 
 		if not anchor or not anchor.window_id then
-			return nil, "Could not determine the current tab"
+			error("Could not determine the current tab")
+			return nil
 		end
 
 		local window_id = anchor.window_id
@@ -64,11 +66,12 @@ rex.action({
 		end
 
 		if scratch and scratch.placement == "placed" then
-			local detached, derr = rex.session.detach_block({
+			local detached, detached_err = rex.session.detach_block({
 				block_id = scratch.block_id,
 			})
 			if not detached then
-				return nil, derr
+				error(detached_err)
+				return nil
 			end
 
 			-- Restore the pane that was focused when scratch opened.
@@ -81,6 +84,10 @@ rex.action({
 		end
 
 		local anchor_id = ctx.block_id
+		if ctx.block_id == nil then
+			error("Block ID is nil")
+		end
+		anchor_id = anchor_id --[[@as string]]
 		return_to[return_key] = anchor_id
 
 		if not scratch then
@@ -96,31 +103,34 @@ rex.action({
 				end)
 			end
 
-			local created, cerr = rex.session.new_block({
+			local created, created_err = rex.session.new_block({
 				flavor = "com.superlogical.terminal.shell",
 				label = scratch_label,
 				options = { cwd = cwd },
 			})
 			if not created then
-				return nil, cerr
+				error(created_err)
+				return nil
 			end
 			scratch = created
 		end
 
-		local placed, perr = rex.session.move_block({
+		local placed, placed_err = rex.session.move_block({
 			block_id = scratch.block_id,
 			anchor_block_id = anchor_id,
 		})
 		if not placed then
-			return nil, perr
+			error(placed_err)
+			return nil
 		end
 
-		local floated, ferr = rex.session.float_block({
+		local floated, floated_err = rex.session.float_block({
 			block_id = scratch.block_id,
 			bounds = { 0.1, 0.1, 0.8, 0.8 },
 		})
 		if not floated then
-			return nil, ferr
+			error(floated_err)
+			return nil
 		end
 
 		return rex.session.focus_block({

@@ -1,5 +1,17 @@
 ---@type LazySpec
 return {
+  -- https://discord.com/channels/1546797889009881158/1562770773746126858/1562770773746126858
+  -- Update to official types when available
+  { 'donofriov/rex-luals', lazy = true },
+  {
+    'folke/lazydev.nvim',
+    ft = 'lua',
+    opts = {
+      library = {
+        { path = 'rex-luals/library', words = { 'rex%.' } },
+      },
+    },
+  },
   { import = 'astrocommunity.recipes.picker-lsp-mappings' },
   {
     'AstroNvim/astrolsp',
