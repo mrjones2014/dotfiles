@@ -61,6 +61,4 @@
     # Let Home Manager install and manage itself.
     home-manager.enable = true;
   };
-
-  dotfiles.rex.enable = !config.dotfiles.work;
 }

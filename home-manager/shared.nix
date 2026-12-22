@@ -24,6 +24,7 @@
     };
   };
 
+  dotfiles.rex.enable = !config.dotfiles.work;
   imports = [
     (import ../nix/nix-conf.nix { isHomeManager = true; })
     ./modules
